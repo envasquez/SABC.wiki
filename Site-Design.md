@@ -22,10 +22,11 @@ More key points:
 ## Tournaments
 South Austin Bass Club has basically 2 kinds of tournaments: Team & Individual
 - Individual Tournaments or either 5 or 3 fish limits depending on time of year.
-- Team Tournaments similar to Individual Tournaments, except the weights of two anglers fish are summed.
+- Team Tournaments are similar to Individual Tournaments, except the weights of *two* anglers fish are summed.
 - Individual or Team Tournaments (like above) can either be counted towards Angler of the Year points or not.
     * It is common for Team Tournaments to count for points.
     * Individual Tournaments that usually count for AoY points are ones that use "Paper" rule sets (see below).
+- In Team Tournaments the payouts are paid to the Team that wins the tournament, NOT the highest individual weights.
 
 ### Teams
 Teams can consist of 2 members, or 1 member and 1 guest. A guest may fish as a guest no more than 2 times per year, before having to join as a member in order for their weight to be counted in the next tournament they participate in.
@@ -34,7 +35,14 @@ Teams can consist of 2 members, or 1 member and 1 guest. A guest may fish as a g
 The rules for our tournaments are based on the club bylaws, but for data centric purposes they boil down to this:
 The angler (or team) with the highest weight of the decided upon limit: 3 or 5 fish, wins the tournament. The only difference in this model applies to what is known as a "Paper" tournament - where fish have to be measured, and released instead of weighed in. These are almost **always** Individual Tournaments because the other person in the boat has to 'certify' the catch.
 
+Dead fish cause an angler's weight to be reduced by 1/4 pound (0.25) in ALL tournament types.
+
 ### Tie breakers
+In case of a tie, the following tiebreakers will be used:
+
+1. The individual with the most number of fish weighed in. 
+2. The individual with the largest single fish.
+3. If a tie still remains, the flip of a coin will determine the winner.
 
 ### How payouts are Calculated
 Entry fees for our tournaments are: $20 per Angler

@@ -15,8 +15,9 @@ A couple of key things to note at this point:
 After the old/new business discussions are complete, a treasury report is usually given (if the treasurer is in attendance) and then the next month's tournament details are nominated (motioned and seconded) and voted on by those in attendance only. After that (more or less) the meeting is adjourned and usually an email is sent covering the minutes and tournament details.
 
 More key points:
-- It is possible treasurer reports can be automated (Tourney payouts) and made available to logged in members thru a web-app
+- It is possible treasurer reports can be automated (payouts) and made available to logged in members thru a web-app
 - Only members in attendance decide what the entire club does, and its all based on the attendance THAT DAY
+- There is no **agreed upon** method for anyone to vote on behalf of or remotely count a members vote on issues
 
 ## Tournaments
 South Austin Bass Club has basically 2 kinds of tournaments: Team & Individual

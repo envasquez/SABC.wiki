@@ -1,9 +1,93 @@
-This site was designed to modernize the interaction of data that was traditionally paper-based, into a mineable database. The goal is to allow users to remotely vote on club issues, get accurate tournament information (when, where, tournament times, etc.) with the only requirement being a working internet connection.
+The SABC web site/web app is intending to modernize the interaction of data that was traditionally paper and spreadsheet based, into a mineable database where analytics can be used to improve club decision making.
 
+By modernizing the interaction model with SABC members - we want to enable the ability to nominate motions, vote remotely on issues, tournament events, officers, bylaws, etc. and get accurate/timely information from a single source.
+
+# Background
+To give a little context to the solution space that this web app intends to address, below is a description on how current club interactions take place.
+
+## Meetings
+A monthly club meeting is held on the **first** Monday of every month, unless that month conflicts with a holiday. Notice is usually given via email if there is to be a change. The meeting is chaired by the acting President, Vice-President, Secretary, or Treasurer in that order if one of the higher positions is not in attendance. If none of those officers are there ... then any officer will most likely call the meeting to order. Like many other clubs, old/new business is discussed and the tournament results from the last months event are paid to the winners. A spreadsheet printout of the current standings and the year's previous tournament results are passed around.
+
+A couple of key things to note at this point:
+1. Winners typically do NOT know how much they are to be paid in winnings.
+2. Members do NOT know where they stand in the rankings for their individual & team results.
+
+After the old/new business discussions are complete, a treasury report is usually given (if the treasurer is in attendance) and then the next month's tournament details are nominated (motioned and seconded) and voted on by those in attendance only. After that (more or less) the meeting is adjourned and usually an email is sent covering the minutes and tournament details.
+
+More key points:
+- It is possible treasurer reports can be automated (Tourney payouts) and made available to logged in members thru a web-app
+- Only members in attendance decide what the entire club does, and its all based on the attendance THAT DAY
+
+## Tournaments
+South Austin Bass Club has basically 2 kinds of tournaments: Team & Individual
+- Individual Tournaments or either 5 or 3 fish limits depending on time of year.
+- Team Tournaments similar to Individual Tournaments, except the weights of two anglers fish are summed
+- Individual or Team Tournaments (like above) can either be counted towards Angler of the Year or not
+    * It is common for Team Tournaments to count for points
+    * Individual Tournaments that usually count for AoY points are ones that use "Paper" rule sets (see below)
+
+### Teams
+Teams can consist of 2 members, or 1 member and 1 guest. A guest may fish as a guest no more than 2 times per year, before having to join as a member in order for their weight to be counted in the next tournament they participate in.
+
+## Rules
+The rules for our tournaments are based on the club bylaws, but for data centric purposes they boil down to this:
+The angler (or team) with the highest weight of the decided upon limit: 3 or 5 fish, wins the tournament. The only difference in this model applies to what is known as a "Paper" tournament - where fish have to be measured, and released instead of weighed in. These are almost **always** Individual Tournaments because the other person in the boat has to 'certify' the catch.
+
+### Tie breakers
+
+### How payouts are Calculated
+Entry fees for our tournaments are: $20 per Angler
+
+$20 Breakdown
+- $13.00 to the Tournament Pot 1st $6.00, 2nd $4.00, 3rd $3.00
+- $2.00 to the Tournament Big Bass Pot OVER 5 lbs.
+- $3.00 will go towards Clubs Funds
+- $2.00 Club Charity – Charity give back will be decided by a vote of club members present at the December club meeting.
+
+We won't necessarily have to add a 'paid' data field - since our club has a policy of: "Pay to weigh". So entries are assumed to be collected funds.
+
+### How Angler of the Year (AoY) is Calculated
+If the tournament is counted for AoY points, the angler with the most weight (individually - regardless of the tournament type) gets 100 points. Every place after that gets 1 less point (expressed below)
+`AOY_POINTS = 100 - (FINISHING_PLACE - 1)`
+1st = 100 - (1 - 1) = 100
+2nd = 100 - (2 - 1) = 99
+3rd = 100 - (3 - 1) = 98
+4th = 100 - (4 - 1) = 97
+5th = 100 - (5 - 1) = 96
+... etc ...
+
+#### Buy-ins
+If a member buys-in (guests don't buy in), they will receive 1 less point than the last place of weighed fished results.
+We can express this in pseudo code as:
+`
+if result.buy_in is True
+    last_place = get_smallest_weight_result
+    buy_in_pts = 100 - (last_place - 1)
+`
 
 # Requirements
+## Technical
+Due to its multitude of features, database abstraction, level of contribution (for modules) and most of all, class based views: the Django[Django](https://www.djangoproject.com) Python framework was chosen.
 
-# Coding Requirements
+Class based views allow for rendering templates that are based on database information (like forms) to be done with very little code. They are used for adding anglers, tournaments, results, rules, etc. and this pattern will also extend to rendering forms and tables of database information.
 
+## User Interactions
+
+### Guests
+
+### Members
+
+### Officers
+
+### Nominating & Voting
+TBD: Future - not scoped yet (maybe look for a Django plugin)
+
+# Database Models
+## Anglers
+## Tournaments
+## Teams
+## Results
+## Rules
 
 # Deployment
+The deployment strategy for this web app will include Docker containerization.

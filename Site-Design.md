@@ -56,7 +56,7 @@ $20 Breakdown
 We won't necessarily have to add a 'paid' data field - since our club has a policy of: "Pay to weigh". So entries are assumed to be collected funds.
 
 ### How Angler of the Year (AoY) is Calculated
-If the tournament is counted for AoY points, the angler with the most weight (individually - regardless of the tournament type) gets 100 points. Every place after that gets 1 less point (expressed below)
+If the tournament is counted for AoY points, the angler with the most weight (individually - regardless of the tournament type) gets 100 points. Every place after that gets 1 less point, expressed below:
 
 `AOY_POINTS = 100 - (FINISHING_PLACE - 1)`
 

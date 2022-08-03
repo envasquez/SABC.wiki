@@ -146,6 +146,7 @@ To register with our site as a guest (i.e. you intend to fish an event as a "gue
 - Officer controls (adding Tournaments, Teams, Results, etc)
 
 ### Members
+
 #### What they can see
 - Current year AoY standings
 - Everything Guests can see
@@ -166,12 +167,43 @@ To register with our site as a guest (i.e. you intend to fish an event as a "gue
 - The can see everything ...
 
 ### Nominating & Voting
+
 Will require being an active member.
 TBD: Future - not scoped yet (maybe look for a Django plugin)
 
+### Password reset
+Registered users will need the ability to change their password and recover their password.
+
+---
+
 # Database Models
+
 ## Anglers
-Angler Model Description
+The `Angler` model extends the `django.contrib.auth.models` model for a `User`. The `User` object is for information related to site authentication, and Django specific functions. The main fields we are concerned with are:
+- username
+- password
+- is_staff
+- First Name
+- Last Name
+
+The information that an `Angler` adds to the `User` is:
+```
+    user = models.OneToOneField(User, on_delete=models.PROTECT)
+    type = models.CharField(max_length=10, choices=MEMBER_CHOICES, default="guest")
+    officer_type = models.CharField(max_length=32, choices=CLUB_OFFICERS_TYPES, blank=True)
+    image = models.ImageField(default="profile_pics/default.jpg", upload_to="profile_pics")
+    date_joined = models.DateField(default=timezone.now)
+    phone_number = PhoneNumberField(blank=True)
+    organization = models.CharField(max_length=100, blank=True, choices=CLUBS, default="SABC")
+    private_info = models.BooleanField(default=True)
+```
+- `user` is a one to one mapping of the Django user object to the Angler object.
+- `type` is the Angler type: guest, member, officer or site-admin
+- `officer_type` indicates the officer position held, if the member is an officer
+- `image` stores the profile image for the Angler
+- `date_joined` is the date/time that the Angler joined SABC
+- `organization` is defaulted to SABC - this was added incase a single organization has more than one club.
+- `private_info` is a switch used to mask personal contact information to non-officers if True
 
 ## Tournaments
 Tournaments Model Description
@@ -186,6 +218,7 @@ Results Model Description
 Rules Model Description
 
 # Deployment
+
 The deployment strategy for this web app will include Docker containerization. The goal will be to use a cheap cloud provider with the ability for us to deploy the the site as a container and run in production mode (DEBUG=False)
 
 Digital Ocean (most likely choice) offers the following small nodes with 512 GB RAM - 10GB Storage and 1 CPU for $4/month

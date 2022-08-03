@@ -53,7 +53,23 @@ $20 Breakdown
 - $3.00 will go towards Clubs Funds
 - $2.00 Club Charity – Charity give back will be decided by a vote of club members present at the December club meeting.
 
-We won't necessarily have to add a 'paid' data field - since our club has a policy of: "Pay to weigh". So entries are assumed to be collected funds.
+Our club **ONLY** pays out the top three places, regardless of participation. So the payout can be expresses as:
+```
+TOTAL_RESULT_COUNT = NUM_WT_RESULTS + NUM_BUY_IN_RESULTS
+1ST_PLACE = 6 * TOTAL_RESULT_COUNT
+2ND_PLACE = 4 * TOTAL_RESULT_COUNT
+3RD_PLACE = 3 * TOTAL_RESULT_COUNT
+CLUB_FUNDS = 3 * TOTAL_RESULT_COUNT
+BIG_BASS_POT = 2 * TOTAL_RESULT_COUNT + ANY_ROLL_OVER
+CHARITY_FUNDS = 2 * TOTAL_RESULT_COUNT
+```
+**NOTE:** That is no bass over 5 lbs is weighed in, the pot for that tournament rolls over.
+
+Key things to note:
+- We won't necessarily have to add a 'paid' data field - since our club has a policy of: "Pay to weigh".
+    * Entries are assumed to be collected funds.
+- We can present payout analytics about tournaments to members and they can see real-time treasury data.
+    * For club, charity and big-bass balances.
 
 ### How Angler of the Year (AoY) is Calculated
 If the tournament is counted for AoY points, the angler with the most weight (individually - regardless of the tournament type) gets 100 points. Every place after that gets 1 less point, expressed below:
@@ -77,18 +93,39 @@ if result.buy_in is True
 ```
 
 # Requirements
-## Technical
-Due to its multitude of features, database abstraction, level of contribution (for modules) and most of all, class based views: the Django[Django](https://www.djangoproject.com) Python framework was chosen.
+We want members, potential members and guests to be able to access all of the intended information stored in our database (at the proper level) with only a working:
+1. Internet connection
+2. A (somewhat) recent web browser
 
-Class based views allow for rendering templates that are based on database information (like forms) to be done with very little code. They are used for adding anglers, tournaments, results, rules, etc. and this pattern will also extend to rendering forms and tables of database information.
+## Technical
+Due to its multitude of features, database abstraction, level of contribution (for modules) and most of all, class based views: the [Django](https://www.djangoproject.com) Python framework was chosen. An additional bonus feature that is useful from Django is its admin view, which can be used by club officers or site admins to edit data without restriction (or need for me to write an interface).
+
+I'm using class based views extensibly where possible, to allow for rendering templates that are based on database information to be done with very little code. They are used for adding anglers, tournaments, results, rules, etc. and this pattern will also extend to rendering forms and tables of database information.
 
 ## User Interactions
+The following shall describe the level of interaction for a web app user, based on their status in the cub (or registered on the site).
+
+### Personal Information
+To register with our site as a guest (i.e. you intend to fish an event as a "guest") you have to provide:
+- Required:
+    * A username
+    * An email address
+    * A password
+- Additional:
+    * First Name
+    * Last Name
+    * Phone Number
+    - Private Info: True/False
+        * If True - ONLY Officers and Site Admins can view your email address & phone number
+        * Your information will be masked to members and guests, appearing as ************ instead of the real value
 
 ### Guests
 
 ### Members
 
 ### Officers
+
+
 
 ### Nominating & Voting
 TBD: Future - not scoped yet (maybe look for a Django plugin)
@@ -101,4 +138,10 @@ TBD: Future - not scoped yet (maybe look for a Django plugin)
 ## Rules
 
 # Deployment
-The deployment strategy for this web app will include Docker containerization.
+The deployment strategy for this web app will include Docker containerization. The goal will be to use a cheap cloud provider with the ability for us to deploy the the site as a container and run in production mode (DEBUG=False)
+
+Digital Ocean (most likely choice) offers the following small nodes with 512 GB RAM - 10GB Storage and 1 CPU for $4/month
+[Digital Ocean Droplet Basic Plans](https://cloud.digitalocean.com/droplets/new?i=98af0b&size=s-1vcpu-512mb-10gb&region=nyc1)
+
+We expect traffic to be low (at least in the early stages) and Docker will give us a migration path to scale up if need be.
+

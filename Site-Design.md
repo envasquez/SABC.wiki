@@ -165,17 +165,24 @@ To register with our site as a guest (i.e. you intend to fish an event as a "gue
 #### What they can't see
 - The can see everything ...
 
-
-
 ### Nominating & Voting
 TBD: Future - not scoped yet (maybe look for a Django plugin)
 
 # Database Models
 ## Anglers
+Angler Model Description
+
 ## Tournaments
+Tournaments Model Description
+
 ## Teams
+Teams Model Description
+
 ## Results
+Results Model Description
+
 ## Rules
+Rules Model Description
 
 # Deployment
 The deployment strategy for this web app will include Docker containerization. The goal will be to use a cheap cloud provider with the ability for us to deploy the the site as a container and run in production mode (DEBUG=False)

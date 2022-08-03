@@ -166,6 +166,7 @@ To register with our site as a guest (i.e. you intend to fish an event as a "gue
 - The can see everything ...
 
 ### Nominating & Voting
+Will require being an active member.
 TBD: Future - not scoped yet (maybe look for a Django plugin)
 
 # Database Models

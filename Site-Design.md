@@ -57,13 +57,15 @@ We won't necessarily have to add a 'paid' data field - since our club has a poli
 
 ### How Angler of the Year (AoY) is Calculated
 If the tournament is counted for AoY points, the angler with the most weight (individually - regardless of the tournament type) gets 100 points. Every place after that gets 1 less point (expressed below)
+
 `AOY_POINTS = 100 - (FINISHING_PLACE - 1)`
-1st = 100 - (1 - 1) = 100
-2nd = 100 - (2 - 1) = 99
-3rd = 100 - (3 - 1) = 98
-4th = 100 - (4 - 1) = 97
-5th = 100 - (5 - 1) = 96
-... etc ...
+
+- 1st = 100 - (1 - 1) = 100
+- 2nd = 100 - (2 - 1) = 99
+- 3rd = 100 - (3 - 1) = 98
+- 4th = 100 - (4 - 1) = 97
+- 5th = 100 - (5 - 1) = 96
+- ... and so on ...
 
 #### Buy-ins
 If a member buys-in (guests don't buy in), they will receive 1 less point than the last place of weighed fished results.
@@ -71,7 +73,7 @@ We can express this in pseudo code as:
 `
 if result.buy_in is True
     last_place = get_smallest_weight_result
-    buy_in_pts = 100 - (last_place - 1)
+    buy_in_pts = 100 - (last_place - 1) # for ALL buy-ins
 `
 
 # Requirements

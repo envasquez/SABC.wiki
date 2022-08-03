@@ -22,10 +22,10 @@ More key points:
 ## Tournaments
 South Austin Bass Club has basically 2 kinds of tournaments: Team & Individual
 - Individual Tournaments or either 5 or 3 fish limits depending on time of year.
-- Team Tournaments similar to Individual Tournaments, except the weights of two anglers fish are summed
-- Individual or Team Tournaments (like above) can either be counted towards Angler of the Year or not
-    * It is common for Team Tournaments to count for points
-    * Individual Tournaments that usually count for AoY points are ones that use "Paper" rule sets (see below)
+- Team Tournaments similar to Individual Tournaments, except the weights of two anglers fish are summed.
+- Individual or Team Tournaments (like above) can either be counted towards Angler of the Year points or not.
+    * It is common for Team Tournaments to count for points.
+    * Individual Tournaments that usually count for AoY points are ones that use "Paper" rule sets (see below).
 
 ### Teams
 Teams can consist of 2 members, or 1 member and 1 guest. A guest may fish as a guest no more than 2 times per year, before having to join as a member in order for their weight to be counted in the next tournament they participate in.

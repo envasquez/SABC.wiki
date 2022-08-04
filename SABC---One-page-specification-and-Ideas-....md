@@ -37,10 +37,11 @@ Teams can consist of 2 members, or 1 member and 1 guest. A guest may fish as a g
 
 ## Rules
 The rules for our tournaments are based on the club bylaws, but for data centric purposes they boil down to this:
-The angler (or team) with the highest weight of the decided upon limit: 3 or 5 fish, wins the tournament. The only difference in this model applies to what is known as a "Paper" tournament - where fish have to be measured, and released instead of weighed in. These are almost **always** Individual Tournaments because the other person in the boat has to 'certify' the catch.
+- The angler (or team) with the highest weight of the decided upon limit: 3 or 5 fish, wins the tournament. 
+The only difference in this model applies to what is known as a "Paper" tournament - where fish have to be measured, and released instead of weighed in. These are almost **always** Individual Tournaments because the other person in the boat has to 'certify' the catch.
 
 ## Penalties
-Dead fish cause an angler's weight to be reduced by 1/4 pound (0.25) in ALL tournament types.
+Dead fish cause an angler's weight to be reduced by 1/4 pound (0.25) per dead fish in ALL tournament types.
 
 ### Tie breakers
 In case of a tie, the following tiebreakers will be used:
@@ -48,6 +49,8 @@ In case of a tie, the following tiebreakers will be used:
 1. The individual with the most number of fish weighed in. 
 2. The individual with the largest single fish.
 3. If a tie still remains, the flip of a coin will determine the winner.
+
+There will need to functions to apply the tie break formula in the even that there are equal total weights in a result.
 
 ### How payouts are Calculated
 Entry fees for our tournaments are: $20 per Angler

@@ -25,8 +25,8 @@ More key points:
 
 ## Tournaments
 South Austin Bass Club has basically 2 kinds of tournaments: Team & Individual
-- Individual Tournaments or either 5 or 3 fish limits depending on time of year.
-- Team Tournaments are similar to Individual Tournaments, except the weights of *two* anglers fish are summed.
+- Tournaments are either 5 or 3 fish limits depending on time of year.
+- Team Tournaments are similar to Individual Tournaments, except the results of *two* `Angler`s fish are summed.
 - Individual or Team Tournaments (like above) can either be counted towards Angler of the Year points or not.
     * It is common for Team Tournaments to count for points.
     * Individual Tournaments that usually count for AoY points are ones that use "Paper" rule sets (see below).
@@ -39,6 +39,7 @@ Teams can consist of 2 members, or 1 member and 1 guest. A guest may fish as a g
 The rules for our tournaments are based on the club bylaws, but for data centric purposes they boil down to this:
 The angler (or team) with the highest weight of the decided upon limit: 3 or 5 fish, wins the tournament. The only difference in this model applies to what is known as a "Paper" tournament - where fish have to be measured, and released instead of weighed in. These are almost **always** Individual Tournaments because the other person in the boat has to 'certify' the catch.
 
+## Penalties
 Dead fish cause an angler's weight to be reduced by 1/4 pound (0.25) in ALL tournament types.
 
 ### Tie breakers
@@ -179,6 +180,9 @@ TBD: Future - not scoped yet (maybe look for a Django plugin)
 ### Password reset
 Registered users will need the ability to change their password and recover their password.
 
+### Profiles
+Registered users should be able to edit their own information and an interface should be provided to allow it.
+
 ---
 
 # Database Models
@@ -200,6 +204,10 @@ The information that an `Angler` adds to the `User` is:
 - `date_joined` is the date/time that the Angler joined SABC.
 - `private_info` is a switch used to mask personal contact information to non-officers if True.
 
+There will need to be functions to:
+- Automatically generate users of type: officer, member and guest
+- List: Officers, Members, Guests
+
 ## Tournaments
 At a high level, Tournaments are events that have information related to:
 - When and where it is to happen (and maybe some data that's useful for displaying).
@@ -220,9 +228,13 @@ They are competitions where Anglers pay to compete at an agreed upon location, t
 - `facebook_url` Link to the Facebook event (if any), can be blank
 - `instagram_url` Link to the Instagram post (if any), can be blank
 - `num_days` defaults to 1 - but should be set to > 1 for multi-day tournaments
-- `results` OneToMany - Foreign key to a Results instance
 
-Tournaments are events that "have-a" one more result.
+There will be a need to be functions/views to:
+* Add/create a tournament
+* Modify a tournament
+* Delete a tournament
+* Enter results
+* Views/Templates to display tournament information
 
 ## Teams
 A team is comprised of two `Anglers` that are either member's or guests.
@@ -232,39 +244,53 @@ A team is comprised of two `Anglers` that are either member's or guests.
 
 Teams are pointers to two Anglers, one of which is designated as the boater. (we like to keep track of our "boaters")
 
+There will need to be functions to:
+* Create a team
+* Delete a team
+* Modify a team
+
 ## Results
 Results for a tournament are comprised of the individual weights of the determined limit per `Angler` that paid to compete.
 The MAXIMUM_LIMIT in Texas (where we fish 99.999% of the time) and surrounding states is 5 fish. We sometimes reduce this in the summer to 3, in order to decrease fish mortality.
 
 So every result should point to an `Angler` and record 0 - 5 fish weights. Additionally the DEAD_FISH_PENALTY should be applied per dead fish weighed in, if applicable to the `Angler`'s result. To contend with the two different kinds of tournaments we have: weight vs. paper/length - I think the simplest way to solve this would be to allow for:
 - Floating point measurements (which our scales use) for input.
-- Pounds and Ounce input.
 - Measured Length for input.
-By allowing any of the above as inputs, we can calculate the other two values and then just apply the same math formulas to determine places. This should allow us to use one result type for any type of tournament.
+By allowing any of the above as inputs, we can calculate the other value and then just apply the same math formulas to determine places. This should allow us to use one result type for any type of tournament.
 
 Data the make a result are:
-- `angler` A OneToOne - Foreign key to an `Angler` instance
-(All fish values will default to 0)
-- `fish_1_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
-- `fish_1_lbs_oz` The pound ounce value of the weight. Ex. 1 lb 8oz = 1 and a half pounds
-- `fish_1_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49
+- `angler_1` A OneToOne - Foreign key to an `Angler` instance
+- `angler_2` OneToOne - Foreign key to another `Result` instance. Can be blank/null
+- `tournament` OneToOne - Foreign key to a `Tournament` instance
+- `fish_1_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds (default=0.00)
+- `fish_1_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49 (default=0.00)
 - `fish_2_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
-- `fish_2_lbs_oz` The pound ounce value of the weight. Ex. 1 lb 8oz = 1 and a half pounds
 - `fish_2_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49
 - `fish_3_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
-- `fish_3_lbs_oz` The pound ounce value of the weight. Ex. 1 lb 8oz = 1 and a half pounds
 - `fish_3_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49
 - `fish_4_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
-- `fish_4_lbs_oz` The pound ounce value of the weight. Ex. 1 lb 8oz = 1 and a half pounds
 - `fish_4_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49
 - `fish_5_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
-- `fish_5_lbs_oz` The pound ounce value of the weight. Ex. 1 lb 8oz = 1 and a half pounds
 - `fish_5_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49
 - `limit` The number of fish that comprise a limit (default=5)
 - `dead_fish_penalty` The amount of dead fish penalty to apply to this result (default=0)
-- `partner_result` OneToOne - Foreign key to another `Angler`'s result. Can be blank/null
+- `place` The resultant place (1 - N)
+- `points` The number of points applied to the place finish if `Tournament.points` is True, can be blank/null
+- `buy_in` Indicates the angler is buying in and the buy-in formula should apply (default=False)
+- `winnings` The payout based on the place of the `Result` of the `Tournament` (if 1-3 apply payout formula)
 
-Every result "has-a" Angler and may or may not "have-a" partner (also an `Angler`). All results contain 0-5 fish count values. Since a `Tournament` has a OneToMany relationship with `Result`s we don't need to have a pointer back to a Tournament. Displaying of winners, payouts and any other maths that are done on the results of a tournaments will be handled in the views/templates.
+Every result "has-a" Angler and may or may not "have-a" partner (also an `Angler`). All results contain 0-5 fish count values.
+
+Displaying of winners, payouts and any other maths that are done on the `Results` of a `Tournaments` will be handled in the views + templates.
+
+There will be a need to:
+* Calculate total weight - dead fish penalty
+* Sum two weights (if the partner is not null/blank)
+* Calculate the points if buy_in=True and for buy_in=False
+* Determine an overall winner in a one or multi-day tournament (i.e. sum up to 4 results, since we never fish more than 2 days)
+* Calculate the length value if the decimal value is input (and vice versa)
+* Calculate winnings
+
 
 # Deployment
 

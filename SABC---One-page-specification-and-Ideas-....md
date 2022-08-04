@@ -105,13 +105,6 @@ We want members, potential members and guests to be able to access all of the in
 1. Internet connection
 2. A (somewhat) recent web browser
 
-## Technical
-Due to its multitude of features, database abstraction, level of contribution (for modules) and most of all, class based views: The [Django](https://www.djangoproject.com) Python framework was chosen. An additional bonus feature that is useful from Django is its admin view, which can be used by club officers or site admins to edit data without restriction (or need for me to write an interface).
-
-I'm using class based views extensibly where possible, to allow for rendering templates that are based on database information to be done with very little code. They are used for adding anglers, tournaments, results, rules, etc. and this pattern will also extend to rendering forms and tables of database information.
-
-I chose to use `django-tables2` for class based view for rendering tables of database queries.
-
 ## User Interactions
 The following shall describe the level of interaction for a web app user, based on their status in the cub (or registered on the site).
 
@@ -293,7 +286,6 @@ There will be a need to:
 * Determine an overall winner in a one or multi-day tournament (i.e. sum up to 4 results, since we never fish more than 2 days)
 * Calculate the length value if the decimal value is input (and vice versa)
 * Calculate winnings
-
 
 # Deployment
 

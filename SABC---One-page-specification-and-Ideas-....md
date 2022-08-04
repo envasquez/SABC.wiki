@@ -1,7 +1,7 @@
 # Overview
 The SABC web site/web app is intending to modernize the interaction of data that was traditionally paper and spreadsheet based, into a mineable database where analytics can be used to improve club decision making.
 
-By modernizing the interaction model with SABC members - we want to enable the ability to nominate motions, vote remotely on issues, tournament events, officers, bylaws, etc. and get accurate/timely information from a single source.
+By modernizing the interaction model with SABC members - we want to enable the ability to nominate motions, vote remotely on issues, tournament events, officers, bylaws, etc. and get accurate/timely information from a single source. We want to remotely enable - one member one vote.
 
 # Purpose
 Capture the problem space and requirements to create a web application to track SABC club data and provide a single source of information for members and potential members. The approach to this solution is focused on: Cheap (free if possible), **EASY** to use, and simplicity. I can't over state the focus on simplicity ... Everything from the models to the code need to be as _**LEAN**_ as possible!

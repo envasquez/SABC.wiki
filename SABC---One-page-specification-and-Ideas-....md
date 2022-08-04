@@ -1,6 +1,10 @@
+# Overview
 The SABC web site/web app is intending to modernize the interaction of data that was traditionally paper and spreadsheet based, into a mineable database where analytics can be used to improve club decision making.
 
 By modernizing the interaction model with SABC members - we want to enable the ability to nominate motions, vote remotely on issues, tournament events, officers, bylaws, etc. and get accurate/timely information from a single source.
+
+# Purpose
+Capture the problem space and requirements to create a web application to track SABC club data and provide a single source of information for members and potential members. The approach to this solution is focused on: Cheap (free if possible), **EASY** to use, and simplicity. I can't over state the focus on simplicity ... Everything from the models to the code need to be as _**LEAN**_ as possible!
 
 # Background
 To give a little context to the solution space that this web app intends to address, below is a description on how current club interactions take place.
@@ -123,7 +127,6 @@ To register with our site as a guest (i.e. you intend to fish an event as a "gue
     * A username
     * An email address
     * A password
-
 - Additional:
     * First Name
     * Last Name
@@ -133,7 +136,7 @@ To register with our site as a guest (i.e. you intend to fish an event as a "gue
         * Your information will be masked to members and guests, appearing as ************ instead of the real value
 
 ### Guests
-
+With regard to logged in (authenticated users) who are **Guests**, the scope of their information visibility is:
 #### What they can see
 - Public information
 - Profile information
@@ -146,10 +149,11 @@ To register with our site as a guest (i.e. you intend to fish an event as a "gue
 - Officer controls (adding Tournaments, Teams, Results, etc)
 
 ### Members
-
+With regard to logged in (authenticated users) who are **Members**, the scope of their information visibility is:
 #### What they can see
 - Current year AoY standings
 - Everything Guests can see
+- If the members are 'Active'
 - Voting/Nominating and other member's only polls
 - Treasury data
 #### What they can't see
@@ -157,6 +161,7 @@ To register with our site as a guest (i.e. you intend to fish an event as a "gue
 - Officer controls (adding Tournaments, Teams, Results, etc)
 
 ### Officers & Site Admins
+ 
 #### What they can see
 - Current year AoY standings
 - Everything Guests can see
@@ -180,42 +185,86 @@ Registered users will need the ability to change their password and recover thei
 
 ## Anglers
 The `Angler` model extends the `django.contrib.auth.models` model for a `User`. The `User` object is for information related to site authentication, and Django specific functions. The main fields we are concerned with are:
-- username
-- password
-- is_staff
-- First Name
-- Last Name
+- `username` The account username, which is unique
+- `password` The user's password
+- `is_superuser` Signifies if a user is a site-admin
+- `first_name` The users first name
+- `last_name` The users last name
+- `is_active` Whether the user is active for the current year (i.e. dues collected)
 
 The information that an `Angler` adds to the `User` is:
-```
-    user = models.OneToOneField(User, on_delete=models.PROTECT)
-    type = models.CharField(max_length=10, choices=MEMBER_CHOICES, default="guest")
-    officer_type = models.CharField(max_length=32, choices=CLUB_OFFICERS_TYPES, blank=True)
-    image = models.ImageField(default="profile_pics/default.jpg", upload_to="profile_pics")
-    date_joined = models.DateField(default=timezone.now)
-    phone_number = PhoneNumberField(blank=True)
-    organization = models.CharField(max_length=100, blank=True, choices=CLUBS, default="SABC")
-    private_info = models.BooleanField(default=True)
-```
 - `user` is a one to one mapping of the Django user object to the Angler object.
-- `type` is the Angler type: guest, member, officer or site-admin
-- `officer_type` indicates the officer position held, if the member is an officer
-- `image` stores the profile image for the Angler
-- `date_joined` is the date/time that the Angler joined SABC
-- `organization` is defaulted to SABC - this was added incase a single organization has more than one club.
-- `private_info` is a switch used to mask personal contact information to non-officers if True
+- `type` is the Angler type: guest, member, officer.
+- `officer_type` indicates the officer position held, if the member is an officer.
+- `image` stores the profile image for the Angler.
+- `date_joined` is the date/time that the Angler joined SABC.
+- `private_info` is a switch used to mask personal contact information to non-officers if True.
 
 ## Tournaments
-Tournaments Model Description
+At a high level, Tournaments are events that have information related to:
+- When and where it is to happen (and maybe some data that's useful for displaying).
+- Anglers who fished it & their results.
+- If it is a team or individual tournament (meaning, sum two weights).
+- What the fee is (defaulting to our normal $20).
+
+They are competitions where Anglers pay to compete at an agreed upon location, time and rule set to catch and weigh (or record if it is a paper tournament) the heaviest limit of fish. The pertinent data about a tournament are:
+- `name` of the tournament. Should be 1 of 12 for a calendar year. Default should be: Month - Year - N.
+- `date` the tournament is scheduled for.
+- `lake` agreed upon to fish (location).
+- `start_time` beginning of the tournament ('Lines in')
+- `finish_time` time boats have to report for weigh-in (end of tournament)
+- `team` signifies if this is a team tournament (True) or individual tournament (False)
+- `points` signifies if AoY points are to be calculated (default=True)
+- `description` Any specific information to convey to participants about the tournament
+- `ramp_url` Google embedded link for maps location of the ramp for weigh-in
+- `facebook_url` Link to the Facebook event (if any), can be blank
+- `instagram_url` Link to the Instagram post (if any), can be blank
+- `num_days` defaults to 1 - but should be set to > 1 for multi-day tournaments
+- `results` OneToMany - Foreign key to a Results instance
+
+Tournaments are events that "have-a" one more result.
 
 ## Teams
-Teams Model Description
+A team is comprised of two `Anglers` that are either member's or guests.
+- `angler_1` A OneToOne - Foreign key to an `Angler`, cannot be blank/null
+- `angler_2` A OneToOne - Foreign key to an `Angler`, can be blank/null
+- `boater` A OneToOne - Foreign key to an `Angler`, cannot be blank/null
+
+Teams are pointers to two Anglers, one of which is designated as the boater. (we like to keep track of our "boaters")
 
 ## Results
-Results Model Description
+Results for a tournament are comprised of the individual weights of the determined limit per `Angler` that paid to compete.
+The MAXIMUM_LIMIT in Texas (where we fish 99.999% of the time) and surrounding states is 5 fish. We sometimes reduce this in the summer to 3, in order to decrease fish mortality.
 
-## Rules
-Rules Model Description
+So every result should point to an `Angler` and record 0 - 5 fish weights. Additionally the DEAD_FISH_PENALTY should be applied per dead fish weighed in, if applicable to the `Angler`'s result. To contend with the two different kinds of tournaments we have: weight vs. paper/length - I think the simplest way to solve this would be to allow for:
+- Floating point measurements (which our scales use) for input.
+- Pounds and Ounce input.
+- Measured Length for input.
+By allowing any of the above as inputs, we can calculate the other two values and then just apply the same math formulas to determine places. This should allow us to use one result type for any type of tournament.
+
+Data the make a result are:
+- `angler` A OneToOne - Foreign key to an `Angler` instance
+(All fish values will default to 0)
+- `fish_1_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
+- `fish_1_lbs_oz` The pound ounce value of the weight. Ex. 1 lb 8oz = 1 and a half pounds
+- `fish_1_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49
+- `fish_2_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
+- `fish_2_lbs_oz` The pound ounce value of the weight. Ex. 1 lb 8oz = 1 and a half pounds
+- `fish_2_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49
+- `fish_3_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
+- `fish_3_lbs_oz` The pound ounce value of the weight. Ex. 1 lb 8oz = 1 and a half pounds
+- `fish_3_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49
+- `fish_4_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
+- `fish_4_lbs_oz` The pound ounce value of the weight. Ex. 1 lb 8oz = 1 and a half pounds
+- `fish_4_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49
+- `fish_5_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
+- `fish_5_lbs_oz` The pound ounce value of the weight. Ex. 1 lb 8oz = 1 and a half pounds
+- `fish_5_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49
+- `limit` The number of fish that comprise a limit (default=5)
+- `dead_fish_penalty` The amount of dead fish penalty to apply to this result (default=0)
+- `partner_result` OneToOne - Foreign key to another `Angler`'s result. Can be blank/null
+
+Every result "has-a" Angler and may or may not "have-a" partner (also an `Angler`). All results contain 0-5 fish count values. Since a `Tournament` has a OneToMany relationship with `Result`s we don't need to have a pointer back to a Tournament. Displaying of winners, payouts and any other maths that are done on the results of a tournaments will be handled in the views/templates.
 
 # Deployment
 

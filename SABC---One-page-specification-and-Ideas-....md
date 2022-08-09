@@ -104,9 +104,7 @@ Key things to note:
     * For club, charity and big-bass balances.
 
 ### How Angler of the Year (AoY) is Calculated
-If the tournament is counted for AoY points, the angler with the most weight (individually - regardless of the tournament type) gets 100 points. Every place after that gets 1 less point, expressed below:
-
-`AOY_POINTS = 100 - (FINISHING_PLACE - 1)`
+If the tournament is counted for AoY points, the angler with the most weight (individually - regardless of the tournament type) gets 100 points. Every place after that gets 1 less point unless the number of weighed fish = 0 (i.e. they actually fished the tournament but caught no fish), expressed below :
 
 - 1st = 100 - (1 - 1) = 100
 - 2nd = 100 - (2 - 1) = 99
@@ -115,13 +113,22 @@ If the tournament is counted for AoY points, the angler with the most weight (in
 - 5th = 100 - (5 - 1) = 96
 - ... and so on ...
 
+If the angler fished the tournament and weighed no fish ... they will receive two less points that the last place that weighed in fish.
+```
+For all anglers that did not weigh in fish:
+    IF ANGLER_RESULT.NUM_FISH_WEIGHED == 0
+        last_place = get_lowest_place_finisher_that_weighed_fish
+    aoy_points = 100 - (last_place -2)
+    
+```
+
 #### Buy-ins
 If a member buys-in (guests don't buy in), they will receive 2 less point than the last place of weighed fished results.
 We can express this in pseudo code as:
 ```
 if result.buy_in is True
-    last_place = get_smallest_weight_result
-    buy_in_pts = 100 - (last_place - 2) # for ALL anglers that buy-in
+    last_place = get_smallest_points_from_tournament_results
+    buy_in_pts = 100 - (last_place - 4) # for ALL anglers that buy-in
 ```
 
 # Requirements

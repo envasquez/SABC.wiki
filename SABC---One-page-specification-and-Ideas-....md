@@ -117,18 +117,17 @@ If the angler fished the tournament and weighed no fish ... they will receive tw
 ```
 For all anglers that did not weigh in fish:
     IF ANGLER_RESULT.NUM_FISH_WEIGHED == 0
-        last_place = get_lowest_place_finisher_that_weighed_fish
-    aoy_points = 100 - (last_place -2)
-    
+        lowest_weight_place = get_lowest_place_finisher(results, num_weighed_fish > 0)
+    aoy_points = 100 - (lowest_weight_place - 2)
 ```
 
 #### Buy-ins
 If a member buys-in (guests don't buy in), they will receive 2 less point than the last place of weighed fished results.
 We can express this in pseudo code as:
 ```
-if result.buy_in is True
-    last_place = get_smallest_points_from_tournament_results
-    buy_in_pts = 100 - (last_place - 4) # for ALL anglers that buy-in
+for all anglers where result.buy_in is True:
+    lowest_pts = get_smallest_points_from_tournament_results()
+    aoy_points = 100 - (lowest_pts - 4) # for ALL anglers that buy-in
 ```
 
 # Requirements
@@ -137,7 +136,7 @@ We want members, potential members and guests to be able to access all of the in
 2. A (somewhat) recent web browser
 
 ## User Interactions
-The following shall describe the level of interaction for a web app user, based on their status in the cub (or registered on the site).
+The following shall describe the level of interaction for a web app user, based on their status in the club (or registered on the site).
 
 In the future we hope to enable joining the club (and collecting member fees) through the website, but that is currently (as of this writing) out of scope.
 

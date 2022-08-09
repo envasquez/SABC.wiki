@@ -59,6 +59,23 @@ In case of a tie, the following tiebreakers will be used:
 
 There will need to functions to apply the tie break formula in the even that there are equal total weights in a result.
 
+Tie-breaker logic:
+```
+Assuming RESULT_A.total_weight == RESULT_B.total_weight
+
+IF RESULT_A.num_fish > RESULT_B.num_fish
+    RESULT_A wins!
+ELIF RESULT_A.num_fish < RESULT_B.num_fish
+    RESULT_B wins!
+
+IF RESULT_A.big_fish > RESULT_B.big_fish
+    RESULT_A Wins!
+ELIF RESULT_A.big_fish < RESULT_B.big_fish
+    RESULT_B Wins!
+
+# Coin toss equivalent
+RANDOMLY_SELECT(RESULT_A, RESULT_B)
+```
 ### How payouts are Calculated
 Entry fees for our tournaments are: $20 per Angler
 

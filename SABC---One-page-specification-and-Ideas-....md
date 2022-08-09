@@ -320,6 +320,23 @@ There will be a need to:
 * Calculate the length value if the decimal value is input (and vice versa)
 * Calculate winnings
 
+## Treasury Data
+Each tournament will have payout and prize information
+
+## End of Year Awards
+End of the year awards: Awards/Jackets/ Jerseys will be presented at year’s end to:
+1. Angler of the year (based on point total).
+2. Big Bass of the Year (based on heaviest fish of all year’s tournaments).
+3. Top Six Anglers (based on point totals). $150 payout per `Angler` (1-6 AoY points)
+4. Award for “Heavy Stringer” (Best Five Fish Stringer) for the year.
+
+These are not really models - but queries on current/historical data.
+There will need to be functions to:
+- `get_highest_points(year=current_year)`
+- `get_largest_single_fish(year=current_year)`
+- `get_top_6_anglers_by_pts(year-current_year)`
+- `get_largest_total_weight(year=current_year)`
+
 # Deployment
 
 The deployment strategy for this web app will include Docker containerization. The goal will be to use a cheap cloud provider with the ability for us to deploy the the site as a container and run in production mode (DEBUG=False)

@@ -299,8 +299,11 @@ Data the make a result are:
 - `fish_5_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
 - `fish_5_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49
 - `limit` The number of fish that comprise a limit (default=5)
+- `num_fish_alive` The number of fish that are alive
+- `num_fish_weighed` The number of fish that the `Angler` weighed in
 - `dead_fish_penalty` The amount of dead fish penalty to apply to this result (default=0)
-- `place` The resultant place (1 - N)
+- `place` The resultant place (1 - N) - in SABC we currently pay out 3 places
+- `num_paid_places` The number of places paid out
 - `points` The number of points applied to the place finish if `Tournament.points` is True, can be blank/null
 - `buy_in` Indicates the angler is buying in and the buy-in formula should apply (default=False)
 - `winnings` The payout based on the place of the `Result` of the `Tournament` (if 1-3 apply payout formula)

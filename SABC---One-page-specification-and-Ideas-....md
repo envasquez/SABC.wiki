@@ -116,12 +116,12 @@ If the tournament is counted for AoY points, the angler with the most weight (in
 - ... and so on ...
 
 #### Buy-ins
-If a member buys-in (guests don't buy in), they will receive 1 less point than the last place of weighed fished results.
+If a member buys-in (guests don't buy in), they will receive 2 less point than the last place of weighed fished results.
 We can express this in pseudo code as:
 ```
 if result.buy_in is True
     last_place = get_smallest_weight_result
-    buy_in_pts = 100 - (last_place - 1) # for ALL buy-ins
+    buy_in_pts = 100 - (last_place - 2) # for ALL anglers that buy-in
 ```
 
 # Requirements

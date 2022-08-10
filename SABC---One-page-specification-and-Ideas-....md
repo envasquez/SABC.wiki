@@ -320,8 +320,20 @@ There will be a need to:
 * Calculate the length value if the decimal value is input (and vice versa)
 * Calculate winnings
 
-## Treasury Data
-Each tournament will have payout and prize information
+## Tournament Payout
+Each tournament will have payout and prize information and we should track it per tournament, and persist any roll-over for big bass.
+This means we'll need track this in a table, most likely per year.
+
+Data contained in `PayOuts` are:
+- `tournament` OneToOne - Foreign key to a `Tournament` instance
+- `charity` decimal value of money collected for charity from entry fees
+- `big_bass` decimal value of money collected for the 'Big Bass' pot
+- `big_bass_paid` boolean value that indicates if the money collected for 'Big Bass' was paid out
+- `club_funds` decimal value of the money collected for club funds from entry fees
+
+There will need to be functions to:
+- calculate amount paid to charity, big_bass & club funds
+- determine big bass roll-over amount (if-any) for the current calendar year
 
 ## End of Year Awards
 End of the year awards: Awards/Jackets/ Jerseys will be presented at year’s end to:
@@ -330,7 +342,15 @@ End of the year awards: Awards/Jackets/ Jerseys will be presented at year’s en
 3. Top Six Anglers (based on point totals). $150 payout per `Angler` (1-6 AoY points)
 4. Award for “Heavy Stringer” (Best Five Fish Stringer) for the year.
 
-These are not really models - but queries on current/historical data.
+These are not really models - but queries on current/historical data. I may or may not decide to store them, as it would be easier to store some aggregated results and create views rather than calculate data on the fly. I'll make this call once I get a better idea on traffic & data size, but I expect traffic to be only slightly higher than our membership (30-ish ppl?) and the data size to be less than 100MB per year (that's mega-bytes ...)
+
+Data contained in `EoYAwards` are:
+- `tournament` OneToOne - Foreign key to a `Tournament` instance
+- `charity` decimal value of money collected for charity from entry fees
+- `big_bass` decimal value of money collected for the 'Big Bass' pot
+- `big_bass_paid` boolean value that indicates if the money collected for 'Big Bass' was paid out
+- `club_funds` decimal value of the money collected for club funds from entry fees
+
 There will need to be functions to:
 - `get_highest_points(year=current_year)`
     * MAX(results.total_points)
@@ -340,7 +360,6 @@ There will need to be functions to:
     * select `Angler` COUNT(6) from results.points ORDERBY DESC
 - `get_largest_total_weight(year=current_year)`
     * MAX(results.total_weight)
-
 
 # Deployment
 

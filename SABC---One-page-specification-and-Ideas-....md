@@ -344,12 +344,18 @@ End of the year awards: Awards/Jackets/ Jerseys will be presented at year’s en
 
 These are not really models - but queries on current/historical data. I may or may not decide to store them, as it would be easier to store some aggregated results and create views rather than calculate data on the fly. I'll make this call once I get a better idea on traffic & data size, but I expect traffic to be only slightly higher than our membership (30-ish ppl?) and the data size to be less than 100MB per year (that's mega-bytes ...)
 
+If I do store the data, it will be like such
+
 Data contained in `EoYAwards` are:
-- `tournament` OneToOne - Foreign key to a `Tournament` instance
-- `charity` decimal value of money collected for charity from entry fees
-- `big_bass` decimal value of money collected for the 'Big Bass' pot
-- `big_bass_paid` boolean value that indicates if the money collected for 'Big Bass' was paid out
-- `club_funds` decimal value of the money collected for club funds from entry fees
+- `aoy` OneToOne - Foreign key to a `Angler` instance
+- `aoy_points` integer value of the Angler of the Year's points
+- `top_2`
+- `top_2`
+- `top_2`
+- `top_2`
+- `top_2`
+- `top_2`
+- `top_2`
 
 There will need to be functions to:
 - `get_highest_points(year=current_year)`

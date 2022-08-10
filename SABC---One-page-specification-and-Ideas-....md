@@ -358,7 +358,7 @@ Data contained in `EoYAwards` are:
 - `top_5` OneToOne - Foreign key to a `Angler` instance
 - `top_5_points` integer value of points
 - `top_6` OneToOne - Foreign key to a `Angler` instance
-- `top_6_points integer value of points
+- `top_6_points` integer value of points
 - `big_bass_winner` OneToOne - Foreign key to a `Angler` instance
 - `big_bass_weight` decimal value of the big bass of the year weight
 - `calendar_year` calendar year for the awards

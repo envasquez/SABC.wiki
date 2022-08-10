@@ -333,9 +333,14 @@ End of the year awards: Awards/Jackets/ Jerseys will be presented at year’s en
 These are not really models - but queries on current/historical data.
 There will need to be functions to:
 - `get_highest_points(year=current_year)`
+    * MAX(results.total_points)
 - `get_largest_single_fish(year=current_year)`
+    * MAX(results.big_fish)
 - `get_top_6_anglers_by_pts(year-current_year)`
+    * select `Angler` COUNT(6) from results.points ORDERBY DESC
 - `get_largest_total_weight(year=current_year)`
+    * MAX(results.total_weight)
+
 
 # Deployment
 

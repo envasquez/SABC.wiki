@@ -375,6 +375,11 @@ There will need to be functions to:
 - `get_largest_total_weight(year=current_year)`
     * MAX(results.total_weight)
 
+## Data Diagram
+Rough drawing of the database table relationships
+
+<img width="790" alt="data-relation" src="https://user-images.githubusercontent.com/36430727/183929706-b457ba05-5492-4b7a-8651-cb59a6bde593.png">
+
 # Deployment
 
 The deployment strategy for this web app will include Docker containerization. The goal will be to use a cheap cloud provider with the ability for us to deploy the the site as a container and run in production mode (DEBUG=False)

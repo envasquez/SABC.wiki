@@ -349,13 +349,21 @@ If I do store the data, it will be like such
 Data contained in `EoYAwards` are:
 - `aoy` OneToOne - Foreign key to a `Angler` instance
 - `aoy_points` integer value of the Angler of the Year's points
-- `top_2`
-- `top_2`
-- `top_2`
-- `top_2`
-- `top_2`
-- `top_2`
-- `top_2`
+- `top_2` OneToOne - Foreign key to a `Angler` instance
+- `top_2_points` integer value of points
+- `top_3` OneToOne - Foreign key to a `Angler` instance
+- `top_3_points` integer value of points
+- `top_4` OneToOne - Foreign key to a `Angler` instance
+- `top_4_points` integer value of points
+- `top_5` OneToOne - Foreign key to a `Angler` instance
+- `top_5_points` integer value of points
+- `top_6` OneToOne - Foreign key to a `Angler` instance
+- `top_6_points integer value of points
+- `big_bass_winner` OneToOne - Foreign key to a `Angler` instance
+- `big_bass_weight` decimal value of the big bass of the year weight
+- `calendar_year` calendar year for the awards
+- `heavy_stringer_winner` OneToOne - Foreign key to a `Angler` instance
+- `heavy_stringer_wieght` decimal value of the heavy stringer weight
 
 There will need to be functions to:
 - `get_highest_points(year=current_year)`
@@ -375,4 +383,3 @@ Digital Ocean (most likely choice) offers the following small nodes with 512 GB 
 [Digital Ocean Droplet Basic Plans](https://cloud.digitalocean.com/droplets/new?i=98af0b&size=s-1vcpu-512mb-10gb&region=nyc1)
 
 We expect traffic to be low (at least in the early stages) and Docker will give us a migration path to scale up if need be.
-

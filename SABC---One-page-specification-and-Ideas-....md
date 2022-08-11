@@ -121,7 +121,7 @@ For all anglers that did not weigh in fish:
     aoy_points = 100 - (lowest_weight_place - 2)
 ```
 
-### Buy-ins
+## Buy-ins
 If a member buys-in (guests don't buy in), they will receive 2 less point than the last place of weighed fished results.
 We can express this in pseudo code as:
 ```

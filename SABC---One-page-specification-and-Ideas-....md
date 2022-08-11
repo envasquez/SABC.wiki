@@ -50,7 +50,7 @@ Dead fish cause an angler's weight to be reduced by 1/4 pound (0.25) per dead fi
 DEAD_FISH_PENALTY = NUM_FISH_WEIGHED - NUM_FISH_ALIVE * 0.25
 ```
 
-### Tie breakers
+## Tie breakers
 In case of a tie, the following tiebreakers will be used:
 
 1. The individual with the most number of fish weighed in. 
@@ -76,7 +76,7 @@ ELIF RESULT_A.big_fish < RESULT_B.big_fish
 # Coin toss equivalent
 RANDOMLY_SELECT(RESULT_A, RESULT_B)
 ```
-### How payouts are Calculated
+## How payouts are Calculated
 Entry fees for our tournaments are: $20 per Angler
 
 $20 Breakdown
@@ -103,7 +103,7 @@ Key things to note:
 - We can present payout analytics about tournaments to members and they can see real-time treasury data.
     * For club, charity and big-bass balances.
 
-### How Angler of the Year (AoY) is Calculated
+## How Angler of the Year (AoY) is Calculated
 If the tournament is counted for AoY points, the angler with the most weight (individually - regardless of the tournament type) gets 100 points. Every place after that gets 1 less point unless the number of weighed fish = 0 (i.e. they actually fished the tournament but caught no fish), expressed below :
 
 - 1st = 100 - (1 - 1) = 100
@@ -121,7 +121,7 @@ For all anglers that did not weigh in fish:
     aoy_points = 100 - (lowest_weight_place - 2)
 ```
 
-#### Buy-ins
+### Buy-ins
 If a member buys-in (guests don't buy in), they will receive 2 less point than the last place of weighed fished results.
 We can express this in pseudo code as:
 ```

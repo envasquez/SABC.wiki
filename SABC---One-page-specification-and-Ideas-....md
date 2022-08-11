@@ -243,6 +243,7 @@ At a high level, Tournaments are events that have information related to:
 
 They are competitions where Anglers pay to compete at an agreed upon location, time and rule set to catch and weigh (or record if it is a paper tournament) the heaviest limit of fish. The pertinent data about a tournament are:
 - `name` of the tournament. Should be 1 of 12 for a calendar year. Default should be: Month - Year - N.
+- `fee` the decimal amount to represent the entry fee.
 - `date` the tournament is scheduled for.
 - `lake` agreed upon to fish (location).
 - `start_time` beginning of the tournament ('Lines in')
@@ -253,7 +254,7 @@ They are competitions where Anglers pay to compete at an agreed upon location, t
 - `ramp_url` Google embedded link for maps location of the ramp for weigh-in
 - `facebook_url` Link to the Facebook event (if any), can be blank
 - `instagram_url` Link to the Instagram post (if any), can be blank
-- `num_days` defaults to 1 - but should be set to > 1 for multi-day tournaments
+
 
 There will be a need to be functions/views to:
 * Add/create a tournament
@@ -286,8 +287,9 @@ By allowing any of the above as inputs, we can calculate the other value and the
 
 Data the make a result are:
 - `angler_1` A OneToOne - Foreign key to an `Angler` instance
-- `angler_2` OneToOne - Foreign key to another `Result` instance. Can be blank/null
+- `team` A OneToOne - Foreign key to a `Team` instance, can be blank/null if not a team tournament
 - `tournament` OneToOne - Foreign key to a `Tournament` instance
+- `day_num` The integer value that indicates the day # of the tournament fished (used for multi-day tournaments) (default=1)
 - `fish_1_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds (default=0.00)
 - `fish_1_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49 (default=0.00)
 - `fish_2_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
@@ -302,11 +304,8 @@ Data the make a result are:
 - `num_fish_alive` The number of fish that are alive
 - `num_fish_weighed` The number of fish that the `Angler` weighed in
 - `dead_fish_penalty` The amount of dead fish penalty to apply to this result (default=0)
-- `place` The resultant place (1 - N) - in SABC we currently pay out 3 places
-- `num_paid_places` The number of places paid out
 - `points` The number of points applied to the place finish if `Tournament.points` is True, can be blank/null
 - `buy_in` Indicates the angler is buying in and the buy-in formula should apply (default=False)
-- `winnings` The payout based on the place of the `Result` of the `Tournament` (if 1-3 apply payout formula)
 
 Every result "has-a" Angler and may or may not "have-a" partner (also an `Angler`). All results contain 0-5 fish count values.
 

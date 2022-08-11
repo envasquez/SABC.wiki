@@ -250,6 +250,8 @@ They are competitions where Anglers pay to compete at an agreed upon location, t
 - `finish_time` time boats have to report for weigh-in (end of tournament)
 - `team` signifies if this is a team tournament (True) or individual tournament (False)
 - `points` signifies if AoY points are to be calculated (default=True)
+- `multi_day` signifies if this is a multi-day tournament or not
+- `num_days` integer number of days (default=1)
 - `description` Any specific information to convey to participants about the tournament
 - `ramp_url` Google embedded link for maps location of the ramp for weigh-in
 - `facebook_url` Link to the Facebook event (if any), can be blank

@@ -245,18 +245,20 @@ They are competitions where Anglers pay to compete at an agreed upon location, t
 - `name` of the tournament. Should be 1 of 12 for a calendar year. Default should be: Month - Year - N.
 - `fee` the decimal amount to represent the entry fee.
 - `date` the tournament is scheduled for.
-- `lake` agreed upon to fish (location).
-- `start_time` beginning of the tournament ('Lines in')
-- `finish_time` time boats have to report for weigh-in (end of tournament)
 - `team` signifies if this is a team tournament (True) or individual tournament (False)
+- `lake` agreed upon to fish (location).
+- `rules` pointer to the `Rules` model to use for views.
+- `start` beginning of the tournament ('Lines in')
+- `finish` time boats have to report for weigh-in (end of tournament)
 - `points` signifies if AoY points are to be calculated (default=True)
-- `multi_day` signifies if this is a multi-day tournament or not
-- `num_days` integer number of days (default=1)
-- `description` Any specific information to convey to participants about the tournament
+- `complete` signifies if the tournament is over or not (default=False)
 - `ramp_url` Google embedded link for maps location of the ramp for weigh-in
+- `num_days` integer number of days (default=1)
+- `limit_num` integer number of weighed fish that comprise a limit (default=5)
+- `multi_day` signifies if this is a multi-day tournament or not
+- `description` Any specific information to convey to participants about the tournament
 - `facebook_url` Link to the Facebook event (if any), can be blank
 - `instagram_url` Link to the Instagram post (if any), can be blank
-
 
 There will be a need to be functions/views to:
 * Add/create a tournament
@@ -267,9 +269,9 @@ There will be a need to be functions/views to:
 
 ## Teams
 A team is comprised of two `Anglers` that are either member's or guests.
-- `angler_1` A OneToOne - Foreign key to an `Angler`, cannot be blank/null
-- `angler_2` A OneToOne - Foreign key to an `Angler`, can be blank/null
 - `boater` A OneToOne - Foreign key to an `Angler`, cannot be blank/null
+- `result_1` A OneToOne = Foreign key to a `Result`, cannot be blank/null
+- `result_2` A OneToOne = Foreign key to a `Result`, can be blank/null
 
 Teams are pointers to two Anglers, one of which is designated as the boater. (we like to keep track of our "boaters")
 
@@ -288,26 +290,25 @@ So every result should point to an `Angler` and record 0 - 5 fish weights. Addit
 By allowing any of the above as inputs, we can calculate the other value and then just apply the same math formulas to determine places. This should allow us to use one result type for any type of tournament.
 
 Data the make a result are:
-- `angler_1` A OneToOne - Foreign key to an `Angler` instance
-- `team` A OneToOne - Foreign key to a `Team` instance, can be blank/null if not a team tournament
-- `tournament` OneToOne - Foreign key to a `Tournament` instance
-- `day_num` The integer value that indicates the day # of the tournament fished (used for multi-day tournaments) (default=1)
-- `fish_1_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds (default=0.00)
-- `fish_1_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49 (default=0.00)
-- `fish_2_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
-- `fish_2_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49
-- `fish_3_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
-- `fish_3_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49
-- `fish_4_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
-- `fish_4_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49
-- `fish_5_float` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
-- `fish_5_length` The measured length of the fish Ex. 14 1/8" fish is a 1.49
-- `limit` The number of fish that comprise a limit (default=5)
-- `num_fish_alive` The number of fish that are alive
-- `num_fish_weighed` The number of fish that the `Angler` weighed in
-- `dead_fish_penalty` The amount of dead fish penalty to apply to this result (default=0)
+- `angler` A OneToOne - Foreign key to an `Angler` instance
 - `points` The number of points applied to the place finish if `Tournament.points` is True, can be blank/null
 - `buy_in` Indicates the angler is buying in and the buy-in formula should apply (default=False)
+- `day_num` The integer value that indicates the day # of the tournament fished (used for multi-day tournaments) (default=1)
+- `tournament` OneToOne - Foreign key to a `Tournament` instance
+- `num_fish_dead` The number of fish that are dead
+- `num_fish_alive` The number of fish that are alive
+- `penalty_weight` The total weight applied in penalties (num_fish_dead * PENALTY)
+- `num_fish_weighed` The number of fish that the `Angler` weighed in
+- `fish_1_wt` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds (default=0.00)
+- `fish_1_len` The measured length of the fish Ex. 14 1/8" fish is a 1.49 (default=0.00)
+- `fish_2_wt` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
+- `fish_2_len` The measured length of the fish Ex. 14 1/8" fish is a 1.49
+- `fish_3_wt` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
+- `fish_3_len` The measured length of the fish Ex. 14 1/8" fish is a 1.49
+- `fish_4_wt` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
+- `fish_4_len` The measured length of the fish Ex. 14 1/8" fish is a 1.49
+- `fish_5_wt` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
+- `fish_5_len` The measured length of the fish Ex. 14 1/8" fish is a 1.49
 
 Every result "has-a" Angler and may or may not "have-a" partner (also an `Angler`). All results contain 0-5 fish count values.
 

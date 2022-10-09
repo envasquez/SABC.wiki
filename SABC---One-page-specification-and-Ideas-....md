@@ -242,6 +242,7 @@ At a high level, Tournaments are events that have information related to:
 - What the fee is (defaulting to our normal $20).
 
 They are competitions where Anglers pay to compete at an agreed upon location, time and rule set to catch and weigh (or record if it is a paper tournament) the heaviest limit of fish. The pertinent data about a tournament are:
+
 """
 This model represents a Tournament.
 
@@ -268,6 +269,7 @@ This model represents a Tournament.
         objects = Manager() Manager of objects (i.e. Tournament.objects.<something>)
         results = TournamentManager() Manager of results (i.e. Tournament.results.<something>)
 """
+
 There will be a need to be functions/views to:
 * Add/create a tournament
 * Modify a tournament
@@ -277,6 +279,7 @@ There will be a need to be functions/views to:
 
 ## Teams
 A team is comprised of two `Anglers` that are either member's or guests.
+
 """
 This model represents a team result in a tournament.
 
@@ -293,6 +296,7 @@ This model represents a team result in a tournament.
         penalty_weight (DecimalField) The penalty weight multiplier.
         big_bass_weight (DecimalField) The weight of the biggest bass caught by the team.
 """
+
 Teams are pointers to two Anglers, one of which is designated as the boater. (we like to keep track of our "boaters")
 
 There will need to be functions to:
@@ -328,6 +332,7 @@ This model represents an individuals performance in a tournament.
 """
 
 A PaperResult is represented by:
+
 """
 This model represents a Paper Tournament result.
 

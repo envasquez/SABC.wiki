@@ -242,7 +242,7 @@ At a high level, Tournaments are events that have information related to:
 - What the fee is (defaulting to our normal $20).
 
 They are competitions where Anglers pay to compete at an agreed upon location, time and rule set to catch and weigh (or record if it is a paper tournament) the heaviest limit of fish. The pertinent data about a tournament are:
-`"""This model represents a Tournament.
+"""This model represents a Tournament.
 
     Attributes:
         fee (DecimalField) Entry fee amount.
@@ -266,8 +266,7 @@ They are competitions where Anglers pay to compete at an agreed upon location, t
 
         objects = Manager() Manager of objects (i.e. Tournament.objects.<something>)
         results = TournamentManager() Manager of results (i.e. Tournament.results.<something>)
-    """
-`
+"""
 There will be a need to be functions/views to:
 * Add/create a tournament
 * Modify a tournament
@@ -277,7 +276,6 @@ There will be a need to be functions/views to:
 
 ## Teams
 A team is comprised of two `Anglers` that are either member's or guests.
-`
 """This model represents a team result in a tournament.
 
     Attributes:
@@ -292,8 +290,7 @@ A team is comprised of two `Anglers` that are either member's or guests.
         num_fish_alive (SmallIntegerField) The total number of fish alive.
         penalty_weight (DecimalField) The penalty weight multiplier.
         big_bass_weight (DecimalField) The weight of the biggest bass caught by the team.
-    """
-`
+"""
 Teams are pointers to two Anglers, one of which is designated as the boater. (we like to keep track of our "boaters")
 
 There will need to be functions to:
@@ -311,7 +308,6 @@ So every result should point to an `Angler` and record 0 - 5 fish weights. Addit
 By allowing any of the above as inputs, we can calculate the other value and then just apply the same math formulas to determine places. This should allow us to use one result type for any type of tournament.
 
 Data the make a result are:
-`
 """This model represents an individuals performance in a tournament.
 
     Attributes:
@@ -327,9 +323,8 @@ Data the make a result are:
         num_fish_alive (SmallIntegerField) Number of fish weighed that were alive.
         big_bass_weight (DecimalField) The weight of the biggest bass weighed.
 """
-`
+
 A PaperResult is represented by:
-`
 """This model represents a Paper Tournament result.
 
     Attributes:
@@ -344,7 +339,7 @@ A PaperResult is represented by:
         fish4_len (DecimalField) Weight of fish4.
         fish5_len (DecimalField) Weight of fish5.
 """
-`
+
 Every result "has-a" Angler and may or may not "have-a" partner (also an `Angler`). All results contain 0-5 fish count values.
 
 Displaying of winners, payouts and any other maths that are done on the `Results` of a `Tournaments` will be handled in the views + templates.

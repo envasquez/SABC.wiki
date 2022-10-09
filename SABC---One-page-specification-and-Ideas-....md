@@ -242,7 +242,7 @@ At a high level, Tournaments are events that have information related to:
 - What the fee is (defaulting to our normal $20).
 
 They are competitions where Anglers pay to compete at an agreed upon location, time and rule set to catch and weigh (or record if it is a paper tournament) the heaviest limit of fish. The pertinent data about a tournament are:
-`    """This model represents a Tournament.
+`"""This model represents a Tournament.
 
     Attributes:
         fee (DecimalField) Entry fee amount.
@@ -266,7 +266,8 @@ They are competitions where Anglers pay to compete at an agreed upon location, t
 
         objects = Manager() Manager of objects (i.e. Tournament.objects.<something>)
         results = TournamentManager() Manager of results (i.e. Tournament.results.<something>)
-    """`
+    """
+`
 There will be a need to be functions/views to:
 * Add/create a tournament
 * Modify a tournament
@@ -276,10 +277,23 @@ There will be a need to be functions/views to:
 
 ## Teams
 A team is comprised of two `Anglers` that are either member's or guests.
-- `boater` A OneToOne - Foreign key to an `Angler`, cannot be blank/null
-- `result_1` A OneToOne = Foreign key to a `Result`, cannot be blank/null
-- `result_2` A OneToOne = Foreign key to a `Result`, can be blank/null
+`
+"""This model represents a team result in a tournament.
 
+    Attributes:
+        boater (ForeignKey) Pointer to the Angler that was the boater.
+        result_1 (ForeignKey) Result for Angler #1.
+        result_2 (ForeignKey) Result for Angler #2.
+        tournament (ForeignKey) Pointer to the tournament for this TeamResult
+        num_fish (SmallIntegerField) Total number of fish wieghed in.
+        place_finish (SmallIntegerField) The place number the results finish overall.
+        total_weight (DecimalField) The total team weight.
+        num_fish_dead (SmallIntegerField) The total number of fish dead.
+        num_fish_alive (SmallIntegerField) The total number of fish alive.
+        penalty_weight (DecimalField) The penalty weight multiplier.
+        big_bass_weight (DecimalField) The weight of the biggest bass caught by the team.
+    """
+`
 Teams are pointers to two Anglers, one of which is designated as the boater. (we like to keep track of our "boaters")
 
 There will need to be functions to:
@@ -297,26 +311,40 @@ So every result should point to an `Angler` and record 0 - 5 fish weights. Addit
 By allowing any of the above as inputs, we can calculate the other value and then just apply the same math formulas to determine places. This should allow us to use one result type for any type of tournament.
 
 Data the make a result are:
-- `angler` A OneToOne - Foreign key to an `Angler` instance
-- `points` The number of points applied to the place finish if `Tournament.points` is True, can be blank/null
-- `buy_in` Indicates the angler is buying in and the buy-in formula should apply (default=False)
-- `day_num` The integer value that indicates the day # of the tournament fished (used for multi-day tournaments) (default=1)
-- `tournament` OneToOne - Foreign key to a `Tournament` instance
-- `num_fish_dead` The number of fish that are dead
-- `num_fish_alive` The number of fish that are alive
-- `penalty_weight` The total weight applied in penalties (num_fish_dead * PENALTY)
-- `num_fish_weighed` The number of fish that the `Angler` weighed in
-- `fish_1_wt` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds (default=0.00)
-- `fish_1_len` The measured length of the fish Ex. 14 1/8" fish is a 1.49 (default=0.00)
-- `fish_2_wt` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
-- `fish_2_len` The measured length of the fish Ex. 14 1/8" fish is a 1.49
-- `fish_3_wt` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
-- `fish_3_len` The measured length of the fish Ex. 14 1/8" fish is a 1.49
-- `fish_4_wt` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
-- `fish_4_len` The measured length of the fish Ex. 14 1/8" fish is a 1.49
-- `fish_5_wt` The decimal value of the weight. Ex. 1.50 = 1 and a half pounds
-- `fish_5_len` The measured length of the fish Ex. 14 1/8" fish is a 1.49
+`
+"""This model represents an individuals performance in a tournament.
 
+    Attributes:
+        angler (ForeignKey) The Angler object these results are associated with.
+        buy_in (BooleanField) True if the angler bougt in, False otherwise.
+        points (SmallIntegerField) The number of points awarded from the tournament.
+        num_fish (SmallIntegerField) The number of fish brought to the scales (weighed).
+        tournament (ForeignKey) The tournament these results are associated with.
+        place_finish (SmallIntegerField) The place number the results finish overall.
+        total_weight (DecimalField) The total amount of fish weighed (in pounds).
+        num_fish_dead (SmallIntegerField) Number of fish weighed that were dead.
+        penalty_weight (DecimalField) The total amount of weight in penalty.
+        num_fish_alive (SmallIntegerField) Number of fish weighed that were alive.
+        big_bass_weight (DecimalField) The weight of the biggest bass weighed.
+"""
+`
+A PaperResult is represented by:
+`
+"""This model represents a Paper Tournament result.
+
+    Attributes:
+        fish1_wt (DecimalField) Length of fish1.
+        fish2_wt (DecimalField) Length of fish2.
+        fish3_wt (DecimalField) Length of fish3.
+        fish4_wt (DecimalField) Length of fish4.
+        fish5_wt (DecimalField) Length of fish4.
+        fish1_len (DecimalField) Weight of fish1.
+        fish2_len (DecimalField) Weight of fish2.
+        fish3_len (DecimalField) Weight of fish3.
+        fish4_len (DecimalField) Weight of fish4.
+        fish5_len (DecimalField) Weight of fish5.
+"""
+`
 Every result "has-a" Angler and may or may not "have-a" partner (also an `Angler`). All results contain 0-5 fish count values.
 
 Displaying of winners, payouts and any other maths that are done on the `Results` of a `Tournaments` will be handled in the views + templates.

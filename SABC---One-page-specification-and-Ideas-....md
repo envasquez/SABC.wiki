@@ -242,7 +242,8 @@ At a high level, Tournaments are events that have information related to:
 - What the fee is (defaulting to our normal $20).
 
 They are competitions where Anglers pay to compete at an agreed upon location, time and rule set to catch and weigh (or record if it is a paper tournament) the heaviest limit of fish. The pertinent data about a tournament are:
-"""This model represents a Tournament.
+"""
+This model represents a Tournament.
 
     Attributes:
         fee (DecimalField) Entry fee amount.
@@ -276,7 +277,8 @@ There will be a need to be functions/views to:
 
 ## Teams
 A team is comprised of two `Anglers` that are either member's or guests.
-"""This model represents a team result in a tournament.
+"""
+This model represents a team result in a tournament.
 
     Attributes:
         boater (ForeignKey) Pointer to the Angler that was the boater.
@@ -308,7 +310,8 @@ So every result should point to an `Angler` and record 0 - 5 fish weights. Addit
 By allowing any of the above as inputs, we can calculate the other value and then just apply the same math formulas to determine places. This should allow us to use one result type for any type of tournament.
 
 Data the make a result are:
-"""This model represents an individuals performance in a tournament.
+"""
+This model represents an individuals performance in a tournament.
 
     Attributes:
         angler (ForeignKey) The Angler object these results are associated with.
@@ -325,7 +328,8 @@ Data the make a result are:
 """
 
 A PaperResult is represented by:
-"""This model represents a Paper Tournament result.
+"""
+This model represents a Paper Tournament result.
 
     Attributes:
         fish1_wt (DecimalField) Length of fish1.

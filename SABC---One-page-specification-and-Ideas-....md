@@ -242,24 +242,31 @@ At a high level, Tournaments are events that have information related to:
 - What the fee is (defaulting to our normal $20).
 
 They are competitions where Anglers pay to compete at an agreed upon location, time and rule set to catch and weigh (or record if it is a paper tournament) the heaviest limit of fish. The pertinent data about a tournament are:
-- `name` of the tournament. Should be 1 of 12 for a calendar year. Default should be: Month - Year - N.
-- `fee` the decimal amount to represent the entry fee.
-- `date` the tournament is scheduled for.
-- `team` signifies if this is a team tournament (True) or individual tournament (False)
-- `lake` agreed upon to fish (location).
-- `rules` pointer to the `Rules` model to use for views.
-- `start` beginning of the tournament ('Lines in')
-- `finish` time boats have to report for weigh-in (end of tournament)
-- `points` signifies if AoY points are to be calculated (default=True)
-- `complete` signifies if the tournament is over or not (default=False)
-- `ramp_url` Google embedded link for maps location of the ramp for weigh-in
-- `num_days` integer number of days (default=1)
-- `limit_num` integer number of weighed fish that comprise a limit (default=5)
-- `multi_day` signifies if this is a multi-day tournament or not
-- `description` Any specific information to convey to participants about the tournament
-- `facebook_url` Link to the Facebook event (if any), can be blank
-- `instagram_url` Link to the Instagram post (if any), can be blank
+`    """This model represents a Tournament.
 
+    Attributes:
+        fee (DecimalField) Entry fee amount.
+        name (CharField) Name of the tournament.
+        date (DateField) Start date of the tournament.
+        team (BooleanField) True if the tournament is a team tournament False otherwise.
+        rampe (CharField) Word description of the ramp to use.
+        lake (CharField) Lake on which the event will take place.
+        rules (ForeignKey) RuleSet to be used for this event.
+        start (TimeField) Tournament start time.
+        finish (TimeField) Tournament end time.
+        points (BooleanField) True if the tournament counts towards AoY points.
+        complete (BooleanField) True if the tournament is over, False otherwise.
+        ramp_url (CharField) Google maps embedable link for weigh-in location.
+        limit_num (SmallIntegerField) The number of weighed fish that comprise a limit.
+        multi_day (BooleanField) True if num_days > 1 False otherwise.
+        max_points (SmallIntegerField) Maximim number of points for AoY (default=100)
+        description (TextField) A description of the tournament details.
+        facebook_url (CharField) URL to the Facebok even or page.
+        instagram_url (CharField) URL to the Instagram event or page.
+
+        objects = Manager() Manager of objects (i.e. Tournament.objects.<something>)
+        results = TournamentManager() Manager of results (i.e. Tournament.results.<something>)
+    """`
 There will be a need to be functions/views to:
 * Add/create a tournament
 * Modify a tournament
